@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b5b"><title>سرزمین قهرمان‌ها | ماجراجویی دانایی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><div class="logo">🌱</div><div><h1>سرزمین قهرمان‌ها</h1><p>هر روز یک ماجراجویی تازه!</p></div></div>
+  <div class="hero-actions"><span class="points-pill">⭐ <b id="topPoints">۰</b> امتیاز</span><button id="themeBtn" class="icon-btn" aria-label="تغییر پوسته">🌙</button></div>
+</header>
+<nav class="nav" id="nav">
+  <button class="nav-btn active" data-page="home">🏡 اردوگاه قهرمانان</button>
+  <button class="nav-btn" data-page="quiz">⚔️ مأموریت‌های دانایی</button>
+  <button class="nav-btn" data-page="planner">🗺️ نقشه ماجراجویی</button>
+  <button class="nav-btn" data-page="rewards">🏰 فروشگاه جادویی</button>
+  <button class="nav-btn" data-page="reports">🏆 افتخارات</button>
+  <button class="nav-btn" data-page="manage">🛠️ اتاق فرمان</button>
+</nav>
+<main>
+<section id="home" class="page active">
+  <div class="welcome"><div><span class="eyebrow">پایگاه قهرمانان</span><h2>سلام، ماجراجوی دانایی! ✨</h2><p>برای کشف مرحله‌های تازه آماده‌ای؟</p></div><div class="mascot">🦊</div></div>
+  <div class="stats">
+    <article class="stat"><span>⭐</span><small>امتیاز کل</small><strong id="statPoints">۰</strong></article>
+    <article class="stat"><span>🏅</span><small>سطح فعلی</small><strong id="statLevel">شروع‌کننده</strong></article>
+    <article class="stat"><span>📚</span><small>مأموریت‌های کامل‌شده</small><strong id="statExams">۰</strong></article>
+    <article class="stat"><span>✅</span><small>کارهای انجام‌شده</small><strong id="statTasks">۰</strong></article>
+  </div>
+  <div class="two-col">
+    <article class="card"><div class="card-head"><h3>🎯 مأموریت امروز</h3><button class="text-btn" data-go="planner">برنامه من</button></div><div id="todaySummary" class="muted">هنوز فعالیتی برای امروز ثبت نشده.</div></article>
+    <article class="card"><div class="card-head"><h3>🏆 نشان‌ها</h3></div><div id="badges" class="badges"><span class="badge">🌟 شروع مسیر</span></div></article>
+  </div>
+  <article class="card"><h3>🚀 شروع ماجراجویی</h3><div class="quick"><button data-go="quiz">شروع مأموریت</button><button data-go="planner">ثبت برنامه</button><button data-go="rewards">دیدن جایزه‌ها</button></div></article>
+</section>
+
+<section id="quiz" class="page">
+  <div class="page-title"><div><span class="eyebrow">چالش‌های دانایی</span><h2>مأموریت‌های دانایی ⚔️</h2></div></div>
+  <div class="card" id="quizSetup">
+    <p class="muted">نوع مأموریت و تعداد پرسش‌ها را انتخاب کن. سؤال‌های نمونه را می‌توانی از بخش مدیریت تغییر بدهی.</p>
+    <div class="form-grid">
+      <label>نوع مأموریت<select id="quizScope"><option value="all">چالش بزرگ / همه قلمروها</option><option value="lesson">قلمرو به قلمرو</option></select></label>
+      <label>قلمرو<select id="quizLesson"></select></label>
+      <label>تعداد سؤال<select id="quizCount"><option value="10">۱۰ سؤال</option><option value="20">۲۰ سؤال</option><option value="30">۳۰ سؤال</option><option value="50">۵۰ سؤال</option><option value="all">همه سؤال‌ها</option></select></label>
+      <label>روش بازی<select id="quizMode"><option value="learn">حالت راهنما (نمایش پاسخ پس از هر پرسش)</option><option value="exam">حالت چالش (نمایش نتیجه در پایان)</option></select></label>
+    </div>
+    <button id="startQuiz" class="primary">ورود به مأموریت</button>
+    <p class="tiny muted">در این نسخه، پاسخ‌ها و زمان مأموریت در همین مرورگر ذخیره می‌شوند.</p>
+  </div>
+  <div class="card hidden" id="quizRun">
+    <div class="quiz-top"><span id="qProgress">سؤال ۱</span><span id="qTimer">۰۰:۰۰</span></div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <h3 id="questionText"></h3><div id="questionChoices" class="choices"></div>
+    <div id="answerPanel" class="answer-panel hidden"></div>
+    <div class="quiz-controls"><button id="revealBtn" class="secondary">نمایش پاسخ صحیح</button><button id="nextBtn" class="primary hidden">سؤال بعدی</button><button id="finishBtn" class="primary hidden">پایان مأموریت</button></div>
+  </div>
+  <div class="card hidden" id="quizResult"></div>
+  <div class="card"><div class="card-head"><h3>🔁 مرحله تمرینی دوباره</h3><button id="retryBtn" class="secondary">بازی مرور</button></div><p class="muted" id="retryInfo">هنوز سؤالی برای مرور ثبت نشده است.</p></div>
+</section>
+
+<section id="planner" class="page">
+  <div class="page-title"><div><span class="eyebrow">نقشه مسیر قهرمان</span><h2>نقشه ماجراجویی روزانه و هفتگی 🗺️</h2></div></div>
+  <form id="taskForm" class="card form-grid">
+    <input type="hidden" id="taskId">
+    <label>عنوان فعالیت<input id="taskTitle" required placeholder="مثلاً تمرین ریاضی"></label>
+    <label>تاریخ<input id="taskDate" type="date" required></label>
+    <label>ساعت شروع<input id="taskStart" type="time"></label>
+    <label>ساعت پایان<input id="taskEnd" type="time"></label>
+    <label class="wide">توضیحات<input id="taskNote" placeholder="اختیاری"></label>
+    <div class="wide form-actions"><button class="primary" type="submit" id="taskSave">افزودن به برنامه</button><button class="secondary hidden" type="button" id="taskCancel">لغو ویرایش</button></div>
+  </form>
+  <div class="card"><div class="card-head"><h3>برنامه امروز</h3><span id="todayDate" class="muted"></span></div><div id="todayTasks" class="task-list"></div></div>
+  <div class="card"><h3>برنامه این هفته</h3><div id="weekTasks" class="task-list"></div></div>
+</section>
+
+<section id="rewards" class="page">
+  <div class="page-title"><div><span class="eyebrow">فروشگاه انگیزه</span><h2>فروشگاه جایزه‌ها 🎁</h2></div><span class="points-pill">موجودی: <b id="shopPoints">۰</b> ⭐</span></div>
+  <p class="muted">جایزه دلخواهت را انتخاب کن. جایزه‌های واقعی پس از تأیید مدیر یا والدین تحویل می‌شوند.</p>
+  <div id="rewardGrid" class="reward-grid"></div>
+  <div class="card"><h3>درخواست‌های من</h3><div id="myRequests" class="task-list"></div></div>
+</section>
+
+<section id="reports" class="page">
+  <div class="page-title"><div><span class="eyebrow">تالار افتخارات</span><h2>دستاوردهای قهرمان 🏆</h2></div></div>
+  <div class="stats">
+    <article class="stat"><span>📝</span><small>چالش‌ها</small><strong id="reportExams">۰</strong></article>
+    <article class="stat"><span>🎯</span><small>میانگین خودارزیابی</small><strong id="reportScore">—</strong></article>
+    <article class="stat"><span>⏱️</span><small>زمان مطالعه ثبت‌شده</small><strong id="reportTime">۰ دقیقه</strong></article>
+    <article class="stat"><span>📅</span><small>درصد انجام برنامه</small><strong id="reportPlan">۰٪</strong></article>
+  </div>
+  <article class="card"><h3>آخرین مأموریت‌ها</h3><div id="examHistory" class="task-list"></div></article>
+  <article class="card"><h3>سؤال‌های نیازمند مرور</h3><div id="wrongHistory" class="task-list"></div></article>
+</section>
+
+<section id="manage" class="page">
+  <div class="page-title"><div><span class="eyebrow">ابزارهای مدیر</span><h2>اتاق فرمان قهرمان‌ها ⚙️</h2></div></div>
+  <div class="card">
+    <h3>افزودن جایزه جدید</h3>
+    <form id="rewardForm" class="form-grid">
+      <input type="hidden" id="rewardId">
+      <label>نام جایزه<input id="rewardName" required placeholder="مثلاً دوچرخه"></label>
+      <label>امتیاز موردنیاز<input id="rewardCost" type="number" min="1" required placeholder="مثلاً ۲۵۰۰"></label>
+      <label>موجودی<input id="rewardStock" type="number" min="0" value="1"></label>
+      <label>نوع جایزه<select id="rewardType"><option value="virtual">مجازی</option><option value="physical">واقعی / نیازمند تأیید</option></select></label>
+      <label class="wide">توضیحات<input id="rewardDesc" placeholder="توضیح کوتاه"></label>
+      <label class="wide">عکس جایزه<input id="rewardImage" type="file" accept="image/*"></label>
+      <div id="rewardPreview" class="image-preview wide">پیش‌نمایش عکس جایزه</div>
+      <div class="wide form-actions"><button class="primary" type="submit" id="rewardSave">ذخیره جایزه</button><button class="secondary hidden" type="button" id="rewardCancel">لغو ویرایش</button></div>
+    </form>
+    <h3>جایزه‌های ثبت‌شده</h3><div id="manageRewards" class="task-list"></div>
+  </div>
+  <div class="card">
+    <h3>مدیریت درخواست جایزه</h3><p class="muted">درخواست جایزه واقعی باید توسط مدیر یا والدین بررسی شود.</p><div id="manageRequests" class="task-list"></div>
+  </div>
+  <div class="card">
+    <h3>ساخت پرسش تازه</h3>
+    <form id="questionForm" class="form-grid">
+      <label>نام قلمرو<input id="newLesson" required placeholder="مثلاً ریاضی"></label>
+      <label class="wide">متن سؤال<input id="newQuestion" required placeholder="متن سؤال را بنویس"></label>
+      <label>گزینه ۱<input id="opt0" required></label><label>گزینه ۲<input id="opt1" required></label>
+      <label>گزینه ۳<input id="opt2" required></label><label>گزینه ۴<input id="opt3" required></label>
+      <label>شماره پاسخ صحیح<select id="correct"><option value="0">۱</option><option value="1">۲</option><option value="2">۳</option><option value="3">۴</option></select></label>
+      <div class="wide"><button class="primary">افزودن سؤال</button></div>
+    </form>
+    <h3>پرسش‌های موجود</h3><div id="manageQuestions" class="task-list"></div>
+  </div>
+  <div class="card danger-card"><h3>اطلاعات آزمایشی</h3><p class="muted">برای آزمایش می‌توانی امتیاز اولیه را تنظیم کنی. پاک‌کردن اطلاعات، همه پیشرفت‌های همین مرورگر را حذف می‌کند.</p><div class="form-grid"><label>امتیاز دانش‌آموز<input id="setPoints" type="number" min="0"></label><div class="form-actions"><button id="pointsSave" class="primary">ذخیره امتیاز</button><button id="resetData" class="danger">پاک‌کردن همه اطلاعات</button></div></div></div>
+</section>
+</main>
+<footer>سرزمین قهرمان‌ها · هر کشف تازه، یک قدم تا افتخار! 💚</footer>
+<script src="app.js"></script>
+</body></html>
